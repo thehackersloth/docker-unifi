@@ -1,0 +1,24 @@
+# Persistent data
+data/
+backups/
+
+# Docker artifacts
+*.tar
+*.tar.gz
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Backup files
+*.bak
+*~

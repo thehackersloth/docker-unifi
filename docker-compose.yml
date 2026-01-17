@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  unifi:
+    build: .
+    container_name: unifi-controller
+    hostname: unifi-controller
+    restart: unless-stopped
+
+    environment:
+      - TZ=${TZ:-America/New_York}
+
+    volumes:
+      - ./data/unifi:/var/lib/unifi
+      - ./data/mongodb:/var/lib/mongodb
+      - ./data/logs:/var/log/unifi
+
+    ports:
+      # Device inform
+      - "8080:8080"
+      # Web UI (HTTPS)
+      - "8443:8443"
+      # HTTP portal redirect
+      - "8880:8880"
+      # HTTPS portal redirect
+      - "8843:8843"
+      # Speed test
+      - "6789:6789"
+      # STUN
+      - "3478:3478/udp"
+      # Device discovery
+      - "10001:10001/udp"
+
+    # For device discovery on local network
+    # network_mode: host
+
+    stop_grace_period: 30s
